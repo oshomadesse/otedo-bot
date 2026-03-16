@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐻 かいものリスト</title>
+<script>
+(function() {
+  var sheetId = '10oqLWcsa4MJACCdgv51_jF8AfvueEw6sZ8fC2Nswmb8';
+  var webUrl = 'https://docs.google.com/spreadsheets/d/' + sheetId + '/edit';
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var isAndroid = /Android/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    var appUrl = 'googlesheets://' + webUrl.replace('https://', '');
+    location.href = appUrl;
+    setTimeout(function() { location.href = webUrl; }, 500);
+  } else if (isAndroid) {
+    var intent = 'intent://docs.google.com/spreadsheets/d/' + sheetId + '/edit#Intent;scheme=https;package=com.google.android.apps.docs.editors.sheets;end';
+    location.href = intent;
+    setTimeout(function() { location.href = webUrl; }, 500);
+  } else {
+    location.href = webUrl;
+  }
+})();
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>🐻 リダイレクトちゅう…</p>
+<p><a id="fallback" href="https://docs.google.com/spreadsheets/d/10oqLWcsa4MJACCdgv51_jF8AfvueEw6sZ8fC2Nswmb8/edit">ひらかないばあいはここをタップ</a></p>
+</body>
+</html>
